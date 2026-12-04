@@ -92,7 +92,7 @@ impl ConfigManager {
             .map(|s| s.to_string())
             .or_else(|| std::env::var("MDP_MODEL").ok())
             .or_else(|| self.merged.model.clone())
-            .unwrap_or_else(|| "anthropic::claude-sonnet-4-5".to_string());
+            .unwrap_or_else(|| "anthropic::claude-haiku-5-5".to_string());
         ModelSpec::parse(&raw)
     }
 
@@ -322,7 +322,7 @@ mod tests {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../../examples/research-team.toml");
         let parsed = parse_toml_config(&path).unwrap();
-        assert_eq!(parsed.model.as_deref(), Some("anthropic::claude-sonnet-4-5"));
+        assert_eq!(parsed.model.as_deref(), Some("anthropic::claude-haiku-5-5"));
         assert_eq!(parsed.agents.len(), 4);
         assert_eq!(
             parsed.episode.as_ref().unwrap().max_live_contexts,

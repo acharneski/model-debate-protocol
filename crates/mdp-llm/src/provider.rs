@@ -815,9 +815,9 @@ mod tests {
 
     #[test]
     fn model_spec_parses_explicit_and_inferred() {
-        let a = ModelSpec::parse("anthropic::claude-sonnet-4-5").unwrap();
+        let a = ModelSpec::parse("anthropic::claude-haiku-5-5").unwrap();
         assert_eq!(a.provider, ProviderKind::Anthropic);
-        assert_eq!(a.model, "claude-sonnet-4-5");
+        assert_eq!(a.model, "claude-haiku-5-5");
 
         let b = ModelSpec::parse("claude-3-7-sonnet").unwrap();
         assert_eq!(b.provider, ProviderKind::Anthropic);

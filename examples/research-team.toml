@@ -1,7 +1,7 @@
 # Example capability-asymmetric Live Inference Handoff team configuration.
 # Run with: mdp --config examples/research-team.toml run "Should we use Raft or Paxos for a 3-node metadata store?"
 
-model = "anthropic::claude-sonnet-4-5"
+model = "anthropic::claude-haiku-5-5"
 
 [episode]
 initial_heads = ["architect", "critic", "alternative"]

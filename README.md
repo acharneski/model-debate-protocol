@@ -47,10 +47,10 @@ Set one of the standard provider environment variables (or configure `~/.config/
 
 | Provider | Environment Variables | Example `--model` |
 | :--- | :--- | :--- |
-| Anthropic | `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL` | `anthropic::claude-sonnet-4-5` (or `claude-*`) |
+| Anthropic | `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL` | `anthropic::claude-haiku-5-5` (or `claude-*`) |
 | Gemini | `GEMINI_API_KEY` or `GOOGLE_API_KEY`, `GEMINI_BASE_URL` | `gemini::gemini-2.5-pro` (or `gemini-*`) |
 | OpenAI | `OPENAI_API_KEY`, `OPENAI_BASE_URL` | `openai::gpt-4.1` (or `gpt-*`, `o1*`, `o3*`, `o4*`) |
-| OpenRouter | `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL` | `openrouter::anthropic/claude-sonnet-4-5` |
+| OpenRouter | `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL` | `openrouter::anthropic/claude-haiku-5-5` |
 | Ollama | `OLLAMA_HOST` | `ollama::qwen2.5:14b` |
 
 Verify resolved config (API keys are redacted):

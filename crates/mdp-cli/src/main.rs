@@ -20,7 +20,7 @@ struct Cli {
     #[arg(long, global = true)]
     config: Option<PathBuf>,
 
-    /// Default model spec (e.g. anthropic::claude-sonnet-4-5, gemini-2.5-pro, ollama::qwen2.5:14b).
+    /// Default model spec (e.g. anthropic::claude-haiku-5-5, gemini-2.5-pro, ollama::qwen2.5:14b).
     #[arg(long, global = true)]
     model: Option<String>,
 
