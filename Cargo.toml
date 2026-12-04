@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mdp-core",
+    "crates/mdp-llm",
+    "crates/mdp-runtime",
+    "crates/mdp-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.80"
+
+[workspace.dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+clap = { version = "4.6", features = ["derive"] }
+hex = "0.4"
+indexmap = { version = "2.14", features = ["serde"] }
+rand = "0.8"
+rand_chacha = "0.3"
+regex = "1.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "1.0"
+tokio = { version = "1.52", features = ["rt", "rt-multi-thread", "net", "io-util", "io-std", "time", "sync"] }
+toml_edit = "0.19"
+tracing = "0.1"
+xdg-home = "1.3"

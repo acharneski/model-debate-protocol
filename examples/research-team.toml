@@ -1,0 +1,48 @@
+# Example capability-asymmetric Live Inference Handoff team configuration.
+# Run with: mdp --config examples/research-team.toml run "Should we use Raft or Paxos for a 3-node metadata store?"
+
+model = "anthropic::claude-sonnet-4-5"
+
+[episode]
+initial_heads = ["architect", "critic", "alternative"]
+max_live_contexts = 4
+default_agent_ttl_ms = 30000
+episode_deadline_ms = 90000
+synthesis_reserve_ms = 15000
+initial_independent_turn = true
+expiry_policy = "return_expired"
+allow_lazy_spawn = true
+enable_cache_hints = true
+mode = "live_handoff"
+
+[[agents]]
+id = "architect"
+role = "Constructive architect"
+system_prompt = "Construct a coherent technical design. Use handoff to consult critic or verifier when assumptions need pressure-testing."
+allowed_tools = ["note_write", "note_read"]
+temperature = 0.3
+max_tokens = 1024
+
+[[agents]]
+id = "critic"
+role = "Adversarial critic"
+system_prompt = "Attack hidden assumptions, failure modes, and operational complexity. Wake architect with focused challenges or ask verifier to check quantitative claims."
+allowed_tools = ["note_read"]
+temperature = 0.4
+max_tokens = 1024
+
+[[agents]]
+id = "alternative"
+role = "Alternative framing head"
+system_prompt = "Propose a genuinely different framing or simpler architecture that avoids the core trade-off."
+allowed_tools = []
+temperature = 0.6
+max_tokens = 1024
+
+[[agents]]
+id = "verifier"
+role = "Numeric & formal verifier"
+system_prompt = "Check numeric, latency, quorum, and throughput calculations using the calc tool and return concise verified results."
+allowed_tools = ["calc"]
+temperature = 0.0
+max_tokens = 512
